@@ -1,0 +1,31 @@
+{
+  "name": "sando",
+  "displayName": "sando (S&O Skills)",
+  "version": "1.0.0",
+  "description": "13 portable Strategy & Operations (S&O) agent skills for AI-speed product loops: MECE issue trees, impact sizing, scoping, root-causing, playbooking, and locked-token executive memos.",
+  "author": {
+    "name": "Ben Chandler"
+  },
+  "homepage": "https://github.com/benpchandler/sando-skills",
+  "repository": "https://github.com/benpchandler/sando-skills",
+  "license": "MIT",
+  "keywords": [
+    "sando",
+    "strategy",
+    "operations",
+    "product",
+    "issue-tree",
+    "root-cause",
+    "impact-sizing",
+    "exec-doc"
+  ],
+  "category": "productivity",
+  "tags": [
+    "strategy",
+    "planning",
+    "root-causing",
+    "issue-tree",
+    "docs"
+  ],
+  "skills": "./skills/"
+}

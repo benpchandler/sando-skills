@@ -1,0 +1,17 @@
+{
+  "name": "sando-skills",
+  "owner": {
+    "name": "Ben Chandler"
+  },
+  "metadata": {
+    "description": "Strategy & Operations (S&O) agent skills for AI-speed product loops",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "sando",
+      "source": "./",
+      "description": "13 portable S&O skills: full product loop (triage, goal/metric, hypotheses, impact sizing, scoping, roadmap, lifecycle, measure/iterate) plus MECE issue trees, root-causing, playbooking, and executive doc writing."
+    }
+  ]
+}

@@ -22,6 +22,10 @@ You don't need to adopt the full 10-step loop on day one. Three skills deliver i
 
 ## Install
 
+### Cursor / Claude Code Plugin Marketplace
+
+This repo includes `.cursor-plugin/` and `.claude-plugin/` marketplace manifests. Add `benpchandler/sando-skills` as a plugin marketplace in Cursor or Claude Code and install the `sando` plugin.
+
 ### Using the `skills` CLI
 
 ```sh
