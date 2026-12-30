@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recover $52K/wk in Grocery Sales Now; Test Loyalty SMS for the Remaining Gap</title>
+  <style>
+    :root {
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --ink: #202124;
+      --ink-muted: #5F6368;
+      --border: #DADCE0;
+      --surface: #F8F9FA;
+      --page: #FFFFFF;
+
+      --accent: #137333;
+      --accent-soft: #E6F4EA;
+
+      --status-green-fg: #137333;
+      --status-green-bg: #E6F4EA;
+      --status-amber-fg: #B06000;
+      --status-amber-bg: #FEF7E0;
+      --status-red-fg: #A50E0E;
+      --status-red-bg: #FCE8E6;
+      --status-grey-fg: #5F6368;
+      --status-grey-bg: #F1F3F4;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 28px 64px;
+    }
+
+    .doc-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 6px;
+    }
+
+    h1 {
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin: 0 0 20px;
+    }
+
+    .meta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .tldr {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      padding: 14px 18px;
+      margin: 0 0 28px;
+      break-inside: avoid;
+    }
+
+    .tldr-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+
+    .tldr ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .tldr li {
+      margin: 4px 0;
+    }
+
+    h2 {
+      font-size: 16px;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 28px 0 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--surface);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      break-inside: avoid;
+    }
+
+    th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 10px;
+    }
+
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th.num, td.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    tr.highlight td {
+      font-weight: 600;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .pill-green { color: var(--status-green-fg); background: var(--status-green-bg); }
+    .pill-amber { color: var(--status-amber-fg); background: var(--status-amber-bg); }
+    .pill-red   { color: var(--status-red-fg);   background: var(--status-red-bg); }
+    .pill-grey  { color: var(--status-grey-fg);  background: var(--status-grey-bg); }
+
+    .appendix {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 2px solid var(--border);
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+
+    .appendix h2 {
+      color: var(--ink-muted);
+      border-bottom-color: var(--border);
+      margin-top: 0;
+    }
+
+    @media print {
+      main {
+        max-width: none;
+        padding: 0;
+      }
+      a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      tr, .tldr {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="doc-kicker">Decision Memo · Fictional Worked Example (Cedar Market)</p>
+    <h1>Recover $52K/wk in grocery sales with two proven bets; test weekday loyalty SMS for the gap</h1>
+    <p class="meta">
+      <strong>Owner:</strong> S&amp;O + Store Ops &nbsp;&middot;&nbsp;
+      <strong>Status:</strong> Review &nbsp;&middot;&nbsp;
+      <strong>Goal:</strong> $920K &rarr; $1.00M/wk (+$80K/wk) &nbsp;&middot;&nbsp;
+      <strong>Ask:</strong> Lock Top 3 roadmap
+    </p>
+
+    <section class="tldr" aria-label="TL;DR">
+      <p class="tldr-label">TL;DR</p>
+      <ul>
+        <li><strong>Call:</strong> Commit to 5&ndash;7 PM express checkout (+$28K/wk) and earlier evening restocking at 3 outlier stores (+$24K/wk), and run a 1-week Stage 1 test on weekday loyalty SMS (~+$15K/wk chain ratio).</li>
+        <li><strong>Why:</strong> Two dependency-free bets close $52K of the $80K/wk gap on measured store data while improving net margin; loyalty SMS is the cheapest test toward the remaining $28K/wk.</li>
+        <li><strong>Next:</strong> Store Ops shifts restock hours at the 3 outlier stores this week; Product + Eng configure express self-checkout; Analytics tracks daily POS sales vs. matched control stores.</li>
+      </ul>
+    </section>
+
+    <h2>Two measured bets close 65% of the $80K/wk gap without external dependencies</h2>
+    <p>Weekly sales across Cedar Market's 12 stores fell from $1.00M to $920K/wk (-8%), with a hard guardrail that gross margin % cannot drop. Three outlier stores account for $32K/wk of the drop, while the remaining $48K/wk is spread evenly across evening hours at all 12 locations.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Bet</th>
+          <th class="num">Sized impact</th>
+          <th class="num">Lift</th>
+          <th>External deps</th>
+          <th>Decision</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td>5&ndash;7 PM express checkout across 12 stores</td>
+          <td class="num">+$28K/wk</td>
+          <td class="num">M</td>
+          <td>None</td>
+          <td><span class="pill pill-green">Committed</span></td>
+        </tr>
+        <tr class="highlight">
+          <td>Move evening restock 2 hrs earlier (3 stores)</td>
+          <td class="num">+$24K/wk</td>
+          <td class="num">S</td>
+          <td>None</td>
+          <td><span class="pill pill-green">Committed</span></td>
+        </tr>
+        <tr>
+          <td>Expand weekend loyalty SMS to weekdays</td>
+          <td class="num">~+$15K/wk*</td>
+          <td class="num">S</td>
+          <td>None</td>
+          <td><span class="pill pill-amber">Stage 1 test</span></td>
+        </tr>
+        <tr>
+          <td>Renegotiate earlier distributor deliveries</td>
+          <td class="num">+$24K/wk</td>
+          <td class="num">L</td>
+          <td>Carrier contracts</td>
+          <td><span class="pill pill-grey">Cut</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Why we commit to express checkout and restock timing first</h2>
+    <ul>
+      <li><strong>Proven golden-store ops test:</strong> Manual handheld line-busting during 5&ndash;7 PM lifted weekly sales 4% (~$40K/wk extrapolated); applying a 30% scale haircut still delivers +$28K/wk without scaling manual floor clerks.</li>
+      <li><strong>Margin-accretive quick win:</strong> Empty produce and prepared-food cases after 5 PM drove 75% of the 3-store drop; shifting one internal restock crew costs $2K/wk in labor against $7K/wk in recovered gross margin.</li>
+      <li><strong>No commitment on chain ratios:</strong> Weekday loyalty SMS estimates ~+$15K/wk (50% weekday loyalty share &times; 3% weekend pilot lift, assumed) &mdash; enough to fund a 1-week Stage 1 test before committing rollout work.</li>
+    </ul>
+
+    <h2>Next steps and daily measurement</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>Owner</th>
+          <th>Proof / check</th>
+          <th class="num">Window</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Shift evening restock 2 hours earlier at 3 outlier stores</td>
+          <td>Store Ops</td>
+          <td>+$24K/wk 5&ndash;8 PM sales; margin &ge; baseline</td>
+          <td class="num">1 week</td>
+        </tr>
+        <tr>
+          <td>Productize 5&ndash;7 PM express self-checkout lane across chain</td>
+          <td>Product + Eng</td>
+          <td>Reproduce &ge;+$28K/wk lift vs. pre-period</td>
+          <td class="num">2 weeks</td>
+        </tr>
+        <tr>
+          <td>Run Stage 1 weekday loyalty SMS test in 2 golden stores</td>
+          <td>GTM + Analytics</td>
+          <td>Diff-in-diff sales read; re-size with haircut</td>
+          <td class="num">1 week</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <section class="appendix">
+      <h2>Appendix</h2>
+      <ul>
+        <li>Backing package: <code>01-goal-and-metric.md</code>, <code>issue-tree.md</code>, <code>03-impact-sizing.md</code>.</li>
+        <li>*Weekday loyalty SMS is a Method B chain-ratio estimate (illustrative loyalty share); it enters the committed walk only after Stage 1 test results come in.</li>
+        <li>Eliminated branches (renegotiating carrier schedules, counting gift-card reloads as store sales) stay crossed out with constraint reasons in <code>issue-tree.md</code>.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

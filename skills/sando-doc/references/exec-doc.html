@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Takeaway Title — Exec Memo</title>
+  <style>
+    :root {
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --ink: #202124;
+      --ink-muted: #5F6368;
+      --border: #DADCE0;
+      --surface: #F8F9FA;
+      --page: #FFFFFF;
+
+      --accent: #137333;
+      --accent-soft: #E6F4EA;
+
+      --status-green-fg: #137333;
+      --status-green-bg: #E6F4EA;
+      --status-amber-fg: #B06000;
+      --status-amber-bg: #FEF7E0;
+      --status-red-fg: #A50E0E;
+      --status-red-bg: #FCE8E6;
+      --status-grey-fg: #5F6368;
+      --status-grey-bg: #F1F3F4;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 28px 64px;
+    }
+
+    .doc-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 6px;
+    }
+
+    h1 {
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin: 0 0 20px;
+    }
+
+    .meta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .tldr {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      padding: 14px 18px;
+      margin: 0 0 28px;
+      break-inside: avoid;
+    }
+
+    .tldr-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+
+    .tldr ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .tldr li {
+      margin: 4px 0;
+    }
+
+    h2 {
+      font-size: 16px;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 28px 0 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 14px;
+      line-height: 1.4;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 18px 0 6px;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--surface);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      break-inside: avoid;
+    }
+
+    th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 10px;
+    }
+
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th.num, td.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    tr.highlight td {
+      font-weight: 600;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .pill-green { color: var(--status-green-fg); background: var(--status-green-bg); }
+    .pill-amber { color: var(--status-amber-fg); background: var(--status-amber-bg); }
+    .pill-red   { color: var(--status-red-fg);   background: var(--status-red-bg); }
+    .pill-grey  { color: var(--status-grey-fg);  background: var(--status-grey-bg); }
+
+    .appendix {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 2px solid var(--border);
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+
+    .appendix h2 {
+      color: var(--ink-muted);
+      border-bottom-color: var(--border);
+      margin-top: 0;
+    }
+
+    @media print {
+      main {
+        max-width: none;
+        padding: 0;
+      }
+      a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      tr, .tldr {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="doc-kicker">Decision Memo</p>
+    <h1>Takeaway title: state the call or finding, not the topic</h1>
+    <p class="meta">
+      <strong>Owner:</strong> Team &nbsp;&middot;&nbsp;
+      <strong>Status:</strong> Draft &nbsp;&middot;&nbsp;
+      <strong>Date:</strong> YYYY-MM-DD &nbsp;&middot;&nbsp;
+      <strong>Ask:</strong> Decision or review needed
+    </p>
+
+    <section class="tldr" aria-label="TL;DR">
+      <p class="tldr-label">TL;DR</p>
+      <ul>
+        <li><strong>Call:</strong> One-sentence recommendation or headline result.</li>
+        <li><strong>Why:</strong> One or two load-bearing numbers with baseline and source.</li>
+        <li><strong>Next:</strong> First concrete step, owner, and check-in cadence or date.</li>
+      </ul>
+    </section>
+
+    <h2>Context in one takeaway line</h2>
+    <p>Two to three lines maximum: the gap to goal, why now, and the hard constraints.</p>
+
+    <h2>Options compared against the goal and constraints</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Option</th>
+          <th class="num">Sized impact</th>
+          <th class="num">Lift</th>
+          <th>External deps</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td>Option A (Recommended)</td>
+          <td class="num">+50 bps</td>
+          <td class="num">S</td>
+          <td>None</td>
+          <td><span class="pill pill-green">Recommended</span></td>
+        </tr>
+        <tr>
+          <td>Option B</td>
+          <td class="num">+35 bps</td>
+          <td class="num">M</td>
+          <td>Partner API</td>
+          <td><span class="pill pill-amber">Dep risk</span></td>
+        </tr>
+        <tr>
+          <td>Option C</td>
+          <td class="num">+20 bps</td>
+          <td class="num">L</td>
+          <td>None</td>
+          <td><span class="pill pill-grey">Out</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Why the recommended option wins</h2>
+    <ul>
+      <li><strong>Lead-in:</strong> One concrete sentence backed by data or a link.</li>
+      <li><strong>Lead-in:</strong> One concrete sentence explaining why the runner-up loses.</li>
+      <li><strong>Tradeoff:</strong> Expected cost on guardrails and why it stays within bounds.</li>
+    </ul>
+
+    <h2>Next steps</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>Owner</th>
+          <th>Proof / check</th>
+          <th class="num">Target</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Run Stage 1 ops test in golden cohort</td>
+          <td>Product + Eng</td>
+          <td>Metric threshold + sample size</td>
+          <td class="num">YYYY-MM-DD</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <section class="appendix">
+      <h2>Appendix</h2>
+      <ul>
+        <li>Backing package: <code>01-goal-and-metric.md</code>, <code>issue-tree.md</code>, <code>03-impact-sizing.md</code>, <code>04-scope-eng.md</code>.</li>
+        <li>Raw tables, queries, and sizing math live here so the main body stays within 1–2 pages.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
